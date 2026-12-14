@@ -135,22 +135,23 @@ void solve() {
     string s;
     cin >> s;
 
-    int len = s.size();
-    ll cnt = 0;
+    ll len = s.size() ;
+    ll ans = 0 ;
 
-    for (int i = 0; i < len - 1; ) {
-        if (s[i] == s[i + 1]) {
-            cnt++;
-            char c = s[i];
-            while (i < len && s[i] == c) {
+    for(ll i = 0 ; i < len - 1 ; ){
+        if(s[i] == s[i+1]){
+            ans++;
+            char c = s[i] ;
+            while(i < n && s[i] == c) {
                 i++;
             }
-        } else {
+        }
+        else{
             i++;
         }
     }
 
-    println(cnt);
+    println(ans);
 }
 
 
