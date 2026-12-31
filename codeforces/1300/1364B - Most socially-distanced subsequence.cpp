@@ -139,21 +139,10 @@ void solve(){
     vll ans ;
     ans.pb(a[0]);
 
-    ll i = 1 ;
-    ll j = 2 ;
-
-    ll prev = ans.back();
-
-    while(j < n){
-        if(llabs(prev - a[i]) + llabs(a[i] - a[j]) == llabs(a[j] - prev)) {
-            i = j;
-        }
-        else {
+    rep(i,1,n-1){
+        if((a[i] > a[i-1] && a[i] > a[i+1])||(a[i] < a[i-1] && a[i] < a[i+1])){
             ans.pb(a[i]);
-            prev = a[i];
-            i = j;
         }
-        j++;
     }
 
     if(ans.back() != a[n-1]){
